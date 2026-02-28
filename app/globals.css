@@ -1,42 +1,43 @@
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+@import url('https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&display=swap');
 
 * {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+:root {
+    --xp-blue: #0054E3;
+    --xp-light-blue: #3C8CF7;
+    --xp-green: #76B541;
+    --xp-desktop-bg: #5A8FC3;
+    --window-border: #0831D9;
+    --taskbar-blue: #245EDC;
+    --title-bar-start: #0997FF;
+    --title-bar-end: #0053EE;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+body {
+    font-family: 'Tahoma', 'MS Sans Serif', sans-serif;
+    background: #008080;
+    min-height: 100vh;
+}
+
+::-webkit-scrollbar {
+    width: 16px;
+}
+
+::-webkit-scrollbar-track {
+    background: #ECE9D8;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(90deg, #C0C7D8 0%, #A0A7B8 100%);
+    border: 1px solid #808080;
+}
+
+::-webkit-scrollbar-button {
+    height: 16px;
+    background: linear-gradient(180deg, #ECE9D8 0%, #C0C7D8 100%);
+    border: 1px solid #808080;
 }
