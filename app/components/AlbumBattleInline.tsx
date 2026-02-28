@@ -15,6 +15,52 @@ interface AlbumBattleInlineProps {
   openLeaderboard?: () => void;
 }
 
+const PLACEHOLDER_IMG = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgdmlld0JveD0iMCAwIDIwMCAyMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiBmaWxsPSIjQzBDMEMwIi8+CjxwYXRoIGQ9Ik04MCA4MEgxMjBWMTIwSDgwVjgwWiIgZmlsbD0iIzgwODA4MCIvPgo8L3N2Zz4=';
+
+const font = 'MS Sans Serif, Arial, sans-serif';
+
+function AlbumCard({ album, onClick, disabled }: { album: Album; onClick: () => void; disabled: boolean }) {
+  return (
+    <button
+      onClick={onClick}
+      disabled={disabled}
+      style={{
+        background: '#C0C0C0',
+        border: '2px outset #DFDFDF',
+        padding: 10,
+        cursor: disabled ? 'wait' : 'pointer',
+        opacity: disabled ? 0.6 : 1,
+        boxShadow: '2px 2px 0 rgba(0,0,0,0.3)',
+        width: '100%',
+        textAlign: 'left',
+      }}
+      onMouseDown={(e) => { if (!disabled) e.currentTarget.style.border = '2px inset #DFDFDF'; }}
+      onMouseUp={(e) => { e.currentTarget.style.border = '2px outset #DFDFDF'; }}
+      onMouseLeave={(e) => { e.currentTarget.style.border = '2px outset #DFDFDF'; }}
+    >
+      <img
+        src={album.cover_url || PLACEHOLDER_IMG}
+        alt={album.title}
+        style={{ width: '100%', aspectRatio: '1', objectFit: 'cover', marginBottom: 8, border: '1px solid #000', display: 'block' }}
+      />
+      <div style={{
+        background: 'white',
+        border: '1px inset #DFDFDF',
+        padding: 8,
+        fontFamily: font,
+        fontSize: 11,
+      }}>
+        <h3 style={{ fontSize: 12, fontWeight: 'bold', marginBottom: 4, color: '#000', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{album.title}</h3>
+        <p style={{ fontSize: 11, color: '#000', marginBottom: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{album.artist}</p>
+        <p style={{ fontSize: 10, color: '#808080' }}>{album.year}</p>
+        <div style={{ marginTop: 6, fontSize: 11, fontWeight: 'bold', color: '#000080' }}>
+          ELO: {album.elo_rating}
+        </div>
+      </div>
+    </button>
+  );
+}
+
 export default function AlbumBattleInline({ openLeaderboard }: AlbumBattleInlineProps) {
   const [albums, setAlbums] = useState<Album[]>([]);
   const [album1, setAlbum1] = useState<Album | null>(null);
@@ -128,7 +174,7 @@ export default function AlbumBattleInline({ openLeaderboard }: AlbumBattleInline
             borderTop: '2px solid #0000FF',
             margin: '0 auto 16px'
           }}></div>
-          <p style={{ color: '#000', fontFamily: 'MS Sans Serif, Arial, sans-serif', fontSize: 11 }}>Loading albums...</p>
+          <p style={{ color: '#000', fontFamily: font, fontSize: 11 }}>Loading albums...</p>
         </div>
       </div>
     );
@@ -145,8 +191,8 @@ export default function AlbumBattleInline({ openLeaderboard }: AlbumBattleInline
           maxWidth: 400,
           boxShadow: '2px 2px 0 rgba(0,0,0,0.3)'
         }}>
-          <h2 style={{ color: '#000', fontSize: 16, fontWeight: 'bold', marginBottom: 8, fontFamily: 'MS Sans Serif, Arial, sans-serif' }}>Error</h2>
-          <p style={{ color: '#000', marginBottom: 16, fontFamily: 'MS Sans Serif, Arial, sans-serif', fontSize: 11 }}>{error}</p>
+          <h2 style={{ color: '#000', fontSize: 16, fontWeight: 'bold', marginBottom: 8, fontFamily: font }}>Error</h2>
+          <p style={{ color: '#000', marginBottom: 16, fontFamily: font, fontSize: 11 }}>{error}</p>
           <button
             onClick={fetchAllAlbums}
             style={{
@@ -156,7 +202,7 @@ export default function AlbumBattleInline({ openLeaderboard }: AlbumBattleInline
               border: '2px outset #DFDFDF',
               cursor: 'pointer',
               fontWeight: 'bold',
-              fontFamily: 'MS Sans Serif, Arial, sans-serif',
+              fontFamily: font,
               fontSize: 11
             }}
             onMouseDown={(e) => e.currentTarget.style.border = '2px inset #DFDFDF'}
@@ -178,7 +224,7 @@ export default function AlbumBattleInline({ openLeaderboard }: AlbumBattleInline
           padding: 24,
           boxShadow: '2px 2px 0 rgba(0,0,0,0.3)'
         }}>
-          <p style={{ color: '#000', fontFamily: 'MS Sans Serif, Arial, sans-serif', fontSize: 11 }}>Not enough albums to battle!</p>
+          <p style={{ color: '#000', fontFamily: font, fontSize: 11 }}>Not enough albums to battle!</p>
         </div>
       </div>
     );
@@ -186,34 +232,34 @@ export default function AlbumBattleInline({ openLeaderboard }: AlbumBattleInline
 
   return (
     <div style={{ height: '100%', overflow: 'auto', background: '#008080', color: '#000' }}>
-      <div style={{ padding: 16 }}>
+      <div style={{ padding: 12, maxWidth: 700, margin: '0 auto' }}>
         {/* Header */}
         <div style={{
           background: '#C0C0C0',
           border: '2px outset #DFDFDF',
-          padding: 12,
-          marginBottom: 16,
+          padding: '8px 12px',
+          marginBottom: 12,
           boxShadow: '2px 2px 0 rgba(0,0,0,0.3)'
         }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <h1 style={{ fontSize: 16, fontWeight: 'bold', margin: 0, fontFamily: 'MS Sans Serif, Arial, sans-serif' }}>⚔️ Album Battle</h1>
+            <h1 style={{ fontSize: 14, fontWeight: 'bold', margin: 0, fontFamily: font }}>Album Battle</h1>
             {openLeaderboard && (
               <button
                 onClick={openLeaderboard}
                 style={{
                   background: '#C0C0C0',
                   color: '#000',
-                  padding: '4px 12px',
+                  padding: '4px 10px',
                   border: '2px outset #DFDFDF',
                   cursor: 'pointer',
                   fontWeight: 'bold',
-                  fontFamily: 'MS Sans Serif, Arial, sans-serif',
+                  fontFamily: font,
                   fontSize: 11
                 }}
                 onMouseDown={(e) => e.currentTarget.style.border = '2px inset #DFDFDF'}
                 onMouseUp={(e) => e.currentTarget.style.border = '2px outset #DFDFDF'}
               >
-                🏆 View Leaderboard
+                Leaderboard
               </button>
             )}
           </div>
@@ -222,126 +268,43 @@ export default function AlbumBattleInline({ openLeaderboard }: AlbumBattleInline
         <div style={{
           background: 'white',
           border: '2px inset #DFDFDF',
-          padding: 16,
-          marginBottom: 16,
-          fontFamily: 'MS Sans Serif, Arial, sans-serif',
+          padding: '8px 12px',
+          marginBottom: 12,
+          fontFamily: font,
           fontSize: 11
         }}>
           <p style={{ textAlign: 'center', margin: 0 }}>
-            Click on your favorite album!
+            Tap your favorite album!
           </p>
         </div>
 
-        {/* Battle Arena */}
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr auto 1fr', gap: 16, alignItems: 'center' }}>
-          {/* Album 1 */}
-          <button
-            onClick={() => handleBattle(album1.id, album2.id)}
-            disabled={battling}
-            style={{
-              background: '#C0C0C0',
-              border: '2px outset #DFDFDF',
-              padding: 12,
-              cursor: battling ? 'wait' : 'pointer',
-              opacity: battling ? 0.6 : 1,
-              boxShadow: '2px 2px 0 rgba(0,0,0,0.3)'
-            }}
-            onMouseDown={(e) => {
-              if (!battling) e.currentTarget.style.border = '2px inset #DFDFDF';
-            }}
-            onMouseUp={(e) => {
-              e.currentTarget.style.border = '2px outset #DFDFDF';
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.border = '2px outset #DFDFDF';
-            }}
-          >
-            <img
-              src={album1.cover_url || 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgdmlld0JveD0iMCAwIDIwMCAyMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiBmaWxsPSIjQzBDMEMwIi8+CjxwYXRoIGQ9Ik04MCA4MEgxMjBWMTIwSDgwVjgwWiIgZmlsbD0iIzgwODA4MCIvPgo8L3N2Zz4='}
-              alt={album1.title}
-              style={{ width: '100%', marginBottom: 12, border: '1px solid #000' }}
-            />
-            <div style={{
-              background: 'white',
-              border: '1px inset #DFDFDF',
-              padding: 8,
-              fontFamily: 'MS Sans Serif, Arial, sans-serif',
-              fontSize: 11
-            }}>
-              <h3 style={{ fontSize: 12, fontWeight: 'bold', marginBottom: 4, color: '#000' }}>{album1.title}</h3>
-              <p style={{ fontSize: 11, color: '#000', marginBottom: 2 }}>{album1.artist}</p>
-              <p style={{ fontSize: 10, color: '#808080' }}>{album1.year}</p>
-              <div style={{ marginTop: 8, fontSize: 11, fontWeight: 'bold', color: '#000080' }}>
-                ELO: {album1.elo_rating}
-              </div>
-            </div>
-          </button>
+        {/* Battle Arena — side-by-side with VS */}
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr auto 1fr', gap: 8, alignItems: 'center' }}>
+          <AlbumCard album={album1} onClick={() => handleBattle(album1.id, album2.id)} disabled={battling} />
 
-          {/* VS */}
           <div style={{
-            fontSize: 24,
+            fontSize: 18,
             fontWeight: 'bold',
             color: '#FFFFFF',
             background: '#000080',
-            padding: '8px 16px',
+            padding: '6px 10px',
             border: '2px outset #DFDFDF',
-            fontFamily: 'MS Sans Serif, Arial, sans-serif'
+            fontFamily: font
           }}>VS</div>
 
-          {/* Album 2 */}
-          <button
-            onClick={() => handleBattle(album2.id, album1.id)}
-            disabled={battling}
-            style={{
-              background: '#C0C0C0',
-              border: '2px outset #DFDFDF',
-              padding: 12,
-              cursor: battling ? 'wait' : 'pointer',
-              opacity: battling ? 0.6 : 1,
-              boxShadow: '2px 2px 0 rgba(0,0,0,0.3)'
-            }}
-            onMouseDown={(e) => {
-              if (!battling) e.currentTarget.style.border = '2px inset #DFDFDF';
-            }}
-            onMouseUp={(e) => {
-              e.currentTarget.style.border = '2px outset #DFDFDF';
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.border = '2px outset #DFDFDF';
-            }}
-          >
-            <img
-              src={album2.cover_url || 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgdmlld0JveD0iMCAwIDIwMCAyMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiBmaWxsPSIjQzBDMEMwIi8+CjxwYXRoIGQ9Ik04MCA4MEgxMjBWMTIwSDgwVjgwWiIgZmlsbD0iIzgwODA4MCIvPgo8L3N2Zz4='}
-              alt={album2.title}
-              style={{ width: '100%', marginBottom: 12, border: '1px solid #000' }}
-            />
-            <div style={{
-              background: 'white',
-              border: '1px inset #DFDFDF',
-              padding: 8,
-              fontFamily: 'MS Sans Serif, Arial, sans-serif',
-              fontSize: 11
-            }}>
-              <h3 style={{ fontSize: 12, fontWeight: 'bold', marginBottom: 4, color: '#000' }}>{album2.title}</h3>
-              <p style={{ fontSize: 11, color: '#000', marginBottom: 2 }}>{album2.artist}</p>
-              <p style={{ fontSize: 10, color: '#808080' }}>{album2.year}</p>
-              <div style={{ marginTop: 8, fontSize: 11, fontWeight: 'bold', color: '#000080' }}>
-                ELO: {album2.elo_rating}
-              </div>
-            </div>
-          </button>
+          <AlbumCard album={album2} onClick={() => handleBattle(album2.id, album1.id)} disabled={battling} />
         </div>
 
         <div style={{
           background: 'white',
           border: '2px inset #DFDFDF',
-          padding: 12,
-          marginTop: 16,
-          fontFamily: 'MS Sans Serif, Arial, sans-serif',
+          padding: '8px 12px',
+          marginTop: 12,
+          fontFamily: font,
           fontSize: 11
         }}>
           <p style={{ textAlign: 'center', margin: 0 }}>
-            Battles help rank albums by your preferences using ELO ratings!
+            Battles rank albums using ELO ratings!
           </p>
         </div>
       </div>

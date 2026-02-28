@@ -15,6 +15,10 @@ interface AlbumLeaderboardInlineProps {
   openBattle?: () => void;
 }
 
+const font = 'MS Sans Serif, Arial, sans-serif';
+
+const PLACEHOLDER_IMG = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiBmaWxsPSIjQzBDMEMwIi8+CjxwYXRoIGQ9Ik0yNCAyNEg0MFY0MEgyNFYyNFoiIGZpbGw9IiM4MDgwODAiLz4KPC9zdmc+';
+
 export default function AlbumLeaderboardInline({ openBattle }: AlbumLeaderboardInlineProps) {
   const [albums, setAlbums] = useState<Album[]>([]);
   const [loading, setLoading] = useState(true);
@@ -87,15 +91,8 @@ export default function AlbumLeaderboardInline({ openBattle }: AlbumLeaderboardI
   };
 
   const getSortIcon = (column: string) => {
-    if (sortBy !== column) return '↕️';
-    return sortOrder === 'asc' ? '↑' : '↓';
-  };
-
-  const getRankColor = (index: number) => {
-    if (index === 0) return '#FFD700';
-    if (index === 1) return '#C0C0C0';
-    if (index === 2) return '#CD7F32';
-    return '#4B5563';
+    if (sortBy !== column) return '';
+    return sortOrder === 'asc' ? ' ↑' : ' ↓';
   };
 
   const getRankIcon = (index: number) => {
@@ -126,7 +123,7 @@ export default function AlbumLeaderboardInline({ openBattle }: AlbumLeaderboardI
             borderTop: '2px solid #0000FF',
             margin: '0 auto 16px'
           }}></div>
-          <p style={{ color: '#000', fontFamily: 'MS Sans Serif, Arial, sans-serif', fontSize: 11 }}>Loading rankings...</p>
+          <p style={{ color: '#000', fontFamily: font, fontSize: 11 }}>Loading rankings...</p>
         </div>
       </div>
     );
@@ -143,8 +140,8 @@ export default function AlbumLeaderboardInline({ openBattle }: AlbumLeaderboardI
           maxWidth: 400,
           boxShadow: '2px 2px 0 rgba(0,0,0,0.3)'
         }}>
-          <h2 style={{ color: '#000', fontSize: 16, fontWeight: 'bold', marginBottom: 8, fontFamily: 'MS Sans Serif, Arial, sans-serif' }}>Error</h2>
-          <p style={{ color: '#000', marginBottom: 16, fontFamily: 'MS Sans Serif, Arial, sans-serif', fontSize: 11 }}>{error}</p>
+          <h2 style={{ color: '#000', fontSize: 16, fontWeight: 'bold', marginBottom: 8, fontFamily: font }}>Error</h2>
+          <p style={{ color: '#000', marginBottom: 16, fontFamily: font, fontSize: 11 }}>{error}</p>
           <button
             onClick={fetchAllAlbums}
             style={{
@@ -154,7 +151,7 @@ export default function AlbumLeaderboardInline({ openBattle }: AlbumLeaderboardI
               border: '2px outset #DFDFDF',
               cursor: 'pointer',
               fontWeight: 'bold',
-              fontFamily: 'MS Sans Serif, Arial, sans-serif',
+              fontFamily: font,
               fontSize: 11
             }}
             onMouseDown={(e) => e.currentTarget.style.border = '2px inset #DFDFDF'}
@@ -169,22 +166,22 @@ export default function AlbumLeaderboardInline({ openBattle }: AlbumLeaderboardI
 
   return (
     <div style={{ height: '100%', overflow: 'auto', background: '#008080' }}>
-      <div style={{ padding: 16 }}>
+      <div style={{ padding: 12, maxWidth: 700, margin: '0 auto' }}>
         {/* Header */}
         <div style={{
           background: '#C0C0C0',
           border: '2px outset #DFDFDF',
-          padding: 12,
-          marginBottom: 16,
+          padding: '8px 12px',
+          marginBottom: 12,
           boxShadow: '2px 2px 0 rgba(0,0,0,0.3)'
         }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <div>
-              <h1 style={{ fontSize: 16, fontWeight: 'bold', color: '#000', marginBottom: 4, fontFamily: 'MS Sans Serif, Arial, sans-serif' }}>
-                🏆 Album Leaderboard
+              <h1 style={{ fontSize: 14, fontWeight: 'bold', color: '#000', marginBottom: 2, fontFamily: font }}>
+                Leaderboard
               </h1>
-              <p style={{ color: '#000', margin: 0, fontFamily: 'MS Sans Serif, Arial, sans-serif', fontSize: 10 }}>
-                {albums.length} albums ranked by ELO rating
+              <p style={{ color: '#000', margin: 0, fontFamily: font, fontSize: 10 }}>
+                {albums.length} albums ranked
               </p>
             </div>
             {openBattle && (
@@ -193,146 +190,131 @@ export default function AlbumLeaderboardInline({ openBattle }: AlbumLeaderboardI
                 style={{
                   background: '#C0C0C0',
                   color: '#000',
-                  padding: '4px 12px',
+                  padding: '4px 10px',
                   border: '2px outset #DFDFDF',
                   cursor: 'pointer',
                   fontWeight: 'bold',
-                  fontFamily: 'MS Sans Serif, Arial, sans-serif',
+                  fontFamily: font,
                   fontSize: 11
                 }}
                 onMouseDown={(e) => e.currentTarget.style.border = '2px inset #DFDFDF'}
                 onMouseUp={(e) => e.currentTarget.style.border = '2px outset #DFDFDF'}
               >
-                ⚔️ Battle Mode
+                Battle
               </button>
             )}
           </div>
         </div>
 
-        {/* Stats Cards */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 8, marginBottom: 16 }}>
-          <div style={{ background: '#C0C0C0', border: '2px outset #DFDFDF', padding: 8, boxShadow: '1px 1px 0 rgba(0,0,0,0.3)' }}>
-            <h3 style={{ fontSize: 10, fontWeight: 'bold', color: '#000', marginBottom: 4, fontFamily: 'MS Sans Serif, Arial, sans-serif' }}>Total Albums</h3>
-            <p style={{ fontSize: 20, fontWeight: 'bold', color: '#000080', margin: 0, fontFamily: 'MS Sans Serif, Arial, sans-serif' }}>{albums.length}</p>
-          </div>
-          <div style={{ background: '#C0C0C0', border: '2px outset #DFDFDF', padding: 8, boxShadow: '1px 1px 0 rgba(0,0,0,0.3)' }}>
-            <h3 style={{ fontSize: 10, fontWeight: 'bold', color: '#000', marginBottom: 4, fontFamily: 'MS Sans Serif, Arial, sans-serif' }}>Highest ELO</h3>
-            <p style={{ fontSize: 20, fontWeight: 'bold', color: '#008000', margin: 0, fontFamily: 'MS Sans Serif, Arial, sans-serif' }}>
-              {albums.length > 0 ? Math.max(...albums.map(a => a.elo_rating)) : 0}
-            </p>
-          </div>
-          <div style={{ background: '#C0C0C0', border: '2px outset #DFDFDF', padding: 8, boxShadow: '1px 1px 0 rgba(0,0,0,0.3)' }}>
-            <h3 style={{ fontSize: 10, fontWeight: 'bold', color: '#000', marginBottom: 4, fontFamily: 'MS Sans Serif, Arial, sans-serif' }}>Lowest ELO</h3>
-            <p style={{ fontSize: 20, fontWeight: 'bold', color: '#800000', margin: 0, fontFamily: 'MS Sans Serif, Arial, sans-serif' }}>
-              {albums.length > 0 ? Math.min(...albums.map(a => a.elo_rating)) : 0}
-            </p>
-          </div>
-          <div style={{ background: '#C0C0C0', border: '2px outset #DFDFDF', padding: 8, boxShadow: '1px 1px 0 rgba(0,0,0,0.3)' }}>
-            <h3 style={{ fontSize: 10, fontWeight: 'bold', color: '#000', marginBottom: 4, fontFamily: 'MS Sans Serif, Arial, sans-serif' }}>Average ELO</h3>
-            <p style={{ fontSize: 20, fontWeight: 'bold', color: '#000080', margin: 0, fontFamily: 'MS Sans Serif, Arial, sans-serif' }}>
-              {albums.length > 0 ? Math.round(albums.reduce((sum, a) => sum + a.elo_rating, 0) / albums.length) : 0}
-            </p>
-          </div>
-        </div>
-
-        {/* Rankings List */}
-        <div style={{ background: 'white', border: '2px inset #DFDFDF', overflow: 'hidden' }}>
-          {/* Table Header */}
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: '60px 80px 2fr 2fr 80px 100px',
-            gap: 8,
-            padding: '8px 12px',
-            background: '#000080',
-            fontWeight: 'bold',
-            fontSize: 11,
-            color: 'white',
-            borderBottom: '2px solid #808080',
-            fontFamily: 'MS Sans Serif, Arial, sans-serif'
-          }}>
-            <div>RANK</div>
-            <div>COVER</div>
-            <div style={{ cursor: 'pointer' }} onClick={() => handleSort('title')}>
-              TITLE {getSortIcon('title')}
-            </div>
-            <div style={{ cursor: 'pointer' }} onClick={() => handleSort('artist')}>
-              ARTIST {getSortIcon('artist')}
-            </div>
-            <div style={{ cursor: 'pointer' }} onClick={() => handleSort('year')}>
-              YEAR {getSortIcon('year')}
-            </div>
-            <div style={{ cursor: 'pointer' }} onClick={() => handleSort('elo')}>
-              ELO {getSortIcon('elo')}
-            </div>
-          </div>
-
-          {/* Table Body */}
-          {sortedAlbums.map((album, index) => (
-            <div
-              key={index}
+        {/* Sort Controls */}
+        <div style={{
+          background: '#C0C0C0',
+          border: '2px outset #DFDFDF',
+          padding: '6px 8px',
+          marginBottom: 12,
+          display: 'flex',
+          gap: 4,
+          flexWrap: 'wrap',
+          alignItems: 'center',
+          boxShadow: '1px 1px 0 rgba(0,0,0,0.3)'
+        }}>
+          <span style={{ fontFamily: font, fontSize: 10, color: '#000', marginRight: 4 }}>Sort:</span>
+          {(['elo', 'title', 'artist', 'year'] as const).map(col => (
+            <button
+              key={col}
+              onClick={() => handleSort(col)}
               style={{
-                display: 'grid',
-                gridTemplateColumns: '60px 80px 2fr 2fr 80px 100px',
-                gap: 8,
-                padding: '8px 12px',
-                alignItems: 'center',
-                borderBottom: index < sortedAlbums.length - 1 ? '1px solid #C0C0C0' : 'none',
-                background: index % 2 === 0 ? 'white' : '#DFDFDF',
-                fontFamily: 'MS Sans Serif, Arial, sans-serif',
-                fontSize: 11
+                background: sortBy === col ? '#000080' : '#C0C0C0',
+                color: sortBy === col ? '#fff' : '#000',
+                padding: '2px 8px',
+                border: '2px outset #DFDFDF',
+                cursor: 'pointer',
+                fontFamily: font,
+                fontSize: 10,
+                fontWeight: sortBy === col ? 'bold' : 'normal',
               }}
             >
-              <div style={{ fontSize: 14, fontWeight: 'bold', color: getRankColor(index) }}>
+              {col.toUpperCase()}{getSortIcon(col)}
+            </button>
+          ))}
+        </div>
+
+        {/* Rankings List — card-based for mobile friendliness */}
+        <div style={{ background: 'white', border: '2px inset #DFDFDF' }}>
+          {sortedAlbums.map((album, index) => (
+            <div
+              key={album.id}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 10,
+                padding: '8px 10px',
+                borderBottom: index < sortedAlbums.length - 1 ? '1px solid #C0C0C0' : 'none',
+                background: index % 2 === 0 ? 'white' : '#F0F0F0',
+                fontFamily: font,
+              }}
+            >
+              {/* Rank */}
+              <div style={{
+                fontSize: 13,
+                fontWeight: 'bold',
+                color: index < 3 ? '#000' : '#666',
+                minWidth: 32,
+                textAlign: 'center',
+                flexShrink: 0,
+              }}>
                 {getRankIcon(index)}
               </div>
-              <div>
-                {album.cover_url ? (
-                  <img
-                    style={{ width: 60, height: 60, objectFit: 'cover', border: '1px solid #808080' }}
-                    src={album.cover_url}
-                    alt={`${album.title} cover`}
-                    onError={(e) => {
-                      const target = e.target as HTMLImageElement;
-                      target.src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiBmaWxsPSIjQzBDMEMwIi8+CjxwYXRoIGQ9Ik0yNCAyNEg0MFY0MEgyNFYyNFoiIGZpbGw9IiM4MDgwODAiLz4KPC9zdmc+';
-                    }}
-                  />
-                ) : (
-                  <div style={{
-                    width: 60,
-                    height: 60,
-                    background: '#C0C0C0',
-                    border: '1px solid #808080',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    fontSize: 24
-                  }}>
-                    🎵
-                  </div>
-                )}
-              </div>
-              <div style={{ fontSize: 11, fontWeight: 'bold', color: '#000', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                {album.title}
-              </div>
-              <div style={{ fontSize: 11, color: '#000', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                {album.artist}
-              </div>
-              <div style={{ fontSize: 11, color: '#000' }}>
-                {album.year}
-              </div>
-              <div>
-                <span style={{
-                  display: 'inline-block',
-                  padding: '2px 6px',
-                  fontSize: 10,
-                  fontWeight: 'bold',
+
+              {/* Cover */}
+              <img
+                src={album.cover_url || PLACEHOLDER_IMG}
+                alt={album.title}
+                style={{
+                  width: 48,
+                  height: 48,
+                  objectFit: 'cover',
                   border: '1px solid #808080',
-                  background: album.elo_rating >= 1400 ? '#00FF00' :
-                             album.elo_rating >= 1200 ? '#FFFF00' : '#FF0000',
-                  color: '#000'
+                  flexShrink: 0,
+                }}
+                onError={(e) => { (e.target as HTMLImageElement).src = PLACEHOLDER_IMG; }}
+              />
+
+              {/* Info */}
+              <div style={{ flex: 1, minWidth: 0, overflow: 'hidden' }}>
+                <div style={{
+                  fontSize: 12,
+                  fontWeight: 'bold',
+                  color: '#000',
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis',
+                  whiteSpace: 'nowrap',
                 }}>
-                  {album.elo_rating}
-                </span>
+                  {album.title}
+                </div>
+                <div style={{
+                  fontSize: 11,
+                  color: '#444',
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis',
+                  whiteSpace: 'nowrap',
+                }}>
+                  {album.artist} &middot; {album.year}
+                </div>
+              </div>
+
+              {/* ELO */}
+              <div style={{
+                flexShrink: 0,
+                padding: '2px 8px',
+                fontSize: 11,
+                fontWeight: 'bold',
+                border: '1px solid #808080',
+                background: album.elo_rating >= 1400 ? '#90EE90' :
+                           album.elo_rating >= 1200 ? '#FFFACD' : '#FFB6C1',
+                color: '#000',
+              }}>
+                {album.elo_rating}
               </div>
             </div>
           ))}
@@ -344,9 +326,9 @@ export default function AlbumLeaderboardInline({ openBattle }: AlbumLeaderboardI
             border: '2px inset #DFDFDF',
             padding: 24,
             textAlign: 'center',
-            marginTop: 16
+            marginTop: 12
           }}>
-            <p style={{ color: '#000', fontSize: 11, margin: 0, fontFamily: 'MS Sans Serif, Arial, sans-serif' }}>No albums found. Start battling to see rankings!</p>
+            <p style={{ color: '#000', fontSize: 11, margin: 0, fontFamily: font }}>No albums found. Start battling to see rankings!</p>
           </div>
         )}
       </div>
