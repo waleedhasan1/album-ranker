@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
 * {
     margin: 0;
@@ -6,38 +6,41 @@
     box-sizing: border-box;
 }
 
-:root {
-    --xp-blue: #0054E3;
-    --xp-light-blue: #3C8CF7;
-    --xp-green: #76B541;
-    --xp-desktop-bg: #5A8FC3;
-    --window-border: #0831D9;
-    --taskbar-blue: #245EDC;
-    --title-bar-start: #0997FF;
-    --title-bar-end: #0053EE;
-}
-
 body {
-    font-family: 'Tahoma', 'MS Sans Serif', sans-serif;
-    background: #008080;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #0a0a0a;
     min-height: 100vh;
+    color: #fff;
+    -webkit-font-smoothing: antialiased;
 }
 
 ::-webkit-scrollbar {
-    width: 16px;
+    width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-    background: #ECE9D8;
+    background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-    background: linear-gradient(90deg, #C0C7D8 0%, #A0A7B8 100%);
-    border: 1px solid #808080;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 3px;
 }
 
-::-webkit-scrollbar-button {
-    height: 16px;
-    background: linear-gradient(180deg, #ECE9D8 0%, #C0C7D8 100%);
-    border: 1px solid #808080;
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 0.7; }
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
 }

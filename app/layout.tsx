@@ -4,6 +4,7 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'Album Ranker',
   description: 'Rank your favorite albums using ELO-based battles',
+  themeColor: '#0a0a0a',
 }
 
 export const viewport = {
@@ -11,6 +12,7 @@ export const viewport = {
   initialScale: 1,
   maximumScale: 1,
   userScalable: false,
+  viewportFit: 'cover',
 }
 
 export default function RootLayout({
